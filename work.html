@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Vignesh Kumar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="monogram" href="index.html">VK</a>
+    <div>
+      <a class="link" href="work.html">Work</a>
+      <a class="link" href="about.html">About</a>
+      <a class="link" href="contact.html">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Work</h1>
+    <p class="subtitle">Direct and technical, no hype.</p>
+
+    <div class="case">
+      <h2>Case Two — Depth vs. Precision on a Holdout Set</h2>
+      <p><strong>The metric that looked good:</strong> a depth-2 tree scored 0.550 Precision@20 in-sample.</p>
+      <p><strong>The mechanism:</strong> on client holdout data, that dropped to 0.400 — a bigger gap than expected.
+      I tested a deeper tree (depth=4) to see if it was a depth problem, not a data problem.</p>
+      <img src="assets/case2_insample.png" alt="Real notebook output: Precision@20/@50, depth=4 tree, in-sample">
+      <img src="assets/case2_holdout.png" alt="Real notebook output: Precision@20/@50, depth=4 tree, client holdout">
+      <p><strong>The honest result:</strong> Precision@20 on holdout improved to 0.600 with depth=4, a real gain confirmed
+      on unseen data. Precision@50 stayed at 0.520 for both depths — no gain there. Depth=4 is worth using only if a
+      reviewer checks the top 20 pages, not the top 50.</p>
+    </div>
+
+    <div class="case">
+      <h2>Case One — Building an Automation Pipeline, and Finding Its Real Gap</h2>
+      <p><strong>The metric that looked good:</strong> a fixed 4-step pipeline (Gather → Draft → Critique → Revise)
+      cut notebook writeup time from 1–2 hours by hand to 3–4 seconds, tested clean across 5 real runs.</p>
+      <p><strong>The mechanism:</strong> a 5/5 clean pass doesn't prove the Critique step catches an actually bad
+      draft — it only means five easy drafts passed. Nothing in the pipeline can verify a pasted number against the
+      real source notebook; a human still has to check that by hand every time.</p>
+      <p><strong>The honest result:</strong> it's a workflow, not an agent — four fixed steps that never change shape
+      or order. The real fix is connecting a tool that reads the actual <code>.ipynb</code> file directly, closing
+      the one verification gap the pipeline still has.</p>
+    </div>
+
+    <p class="closing">Both cases follow the same rule. State the number. Find the mechanism. Show the honest result.</p>
+    <a class="cta" href="contact.html">See how I work. Get in touch.</a>
+  </main>
+  <footer>Vignesh Kumar</footer>
+</body>
+</html>
