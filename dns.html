@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS Walkthrough — Vignesh Kumar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="monogram" href="index.html">VK</a>
+    <div>
+      <a class="link" href="work.html">Work</a>
+      <a class="link" href="about.html">About</a>
+      <a class="link" href="contact.html">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <h1>DNS Walkthrough</h1>
+    <p class="subtitle">What happens when someone types my site's address, written before I need it.</p>
+
+    <div class="case">
+      <h2>What a CNAME record is</h2>
+      <p>A CNAME (Canonical Name) record is a DNS entry that says "this name is really just an
+      alias for that other name." Instead of pointing a domain straight at an IP address, a CNAME
+      points it at another hostname, and the resolution keeps following that chain until it lands
+      on a real IP. That's why CNAMEs are the standard way to point a subdomain at a host like
+      GitHub Pages or Netlify: the host's own servers can change IP addresses behind the scenes,
+      and my CNAME record never has to change because it's pointing at a name, not a number.</p>
+    </div>
+
+    <div class="case">
+      <h2>What value mine will hold</h2>
+      <p>My site is deployed on GitHub Pages at <code>viki22uied.github.io/vignesh-repo</code>.
+      When I add a FlyRank subdomain (something like <code>vignesh.flyrank.ai</code> or similar),
+      the record I'd add at my DNS provider looks like:</p>
+      <p><code>Type: CNAME<br>Host: vignesh (or whatever subdomain prefix is assigned)<br>
+      Value: viki22uied.github.io</code></p>
+      <p>I'd also add a <code>CNAME</code> file inside the repo itself (GitHub Pages reads this
+      file to know which custom domain it should answer requests for) containing just the
+      subdomain, e.g. <code>vignesh.flyrank.ai</code>.</p>
+    </div>
+
+    <div class="case">
+      <h2>What actually happens between typing the address and getting an answer</h2>
+      <p><strong>1. Typing the address:</strong> I type <code>vignesh.flyrank.ai</code> into a
+      browser and hit enter.</p>
+      <p><strong>2. Resolver lookup:</strong> my computer asks a DNS resolver (usually my ISP's,
+      or a public one like 1.1.1.1) "what does this name point to?" The resolver checks its
+      cache first — if it has recently answered this exact question, it replies immediately with
+      no further lookup.</p>
+      <p><strong>3. Nameserver chain:</strong> if the resolver doesn't have a cached answer, it
+      walks the DNS hierarchy: it asks a root nameserver where to find <code>.ai</code> domains,
+      then asks the <code>.ai</code> nameserver where to find <code>flyrank.ai</code>'s records,
+      then asks FlyRank's own nameserver for the <code>vignesh</code> subdomain specifically.</p>
+      <p><strong>4. Record found:</strong> FlyRank's nameserver returns the CNAME record, which
+      says "this name is really <code>viki22uied.github.io</code>." The resolver then repeats
+      the same kind of lookup for that name, which eventually resolves to GitHub Pages' actual IP
+      address.</p>
+      <p><strong>5. Response:</strong> the resolver hands that final IP address back to my
+      browser. My browser opens a connection to that IP, requests the page over HTTPS, and
+      GitHub Pages' server checks the <code>Host</code> header on the request against the
+      <code>CNAME</code> file in my repo to confirm it should serve my site for that domain —
+      then it sends the page back.</p>
+      <p><strong>The honest result:</strong> none of this is visible to a visitor — it happens in
+      well under a second, cached at multiple layers so most repeat visits skip most of these
+      steps entirely. This walkthrough is the checklist I'll run once my actual subdomain is
+      provisioned: add the CNAME record at the DNS provider, add the CNAME file to the repo,
+      wait for propagation, confirm HTTPS is issued automatically.</p>
+    </div>
+
+    <a class="cta" href="contact.html">See how I work. Get in touch.</a>
+  </main>
+  <footer>Vignesh Kumar</footer>
+</body>
+</html>
